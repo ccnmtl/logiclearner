@@ -112,7 +112,7 @@ torch==2.15.0+cpu
 
 numpy<3
 levenshtein==0.27.5
-rapidfuzz==3.14.6
+rapidfuzz==3.14.7
 
 webencodings==0.6.1 # django-markdownify
 tinycss2==1.5.1 # django-markdownify
