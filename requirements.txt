@@ -111,7 +111,7 @@ sympy==1.14.0  # torch
 torch==2.15.0+cpu
 
 numpy<3
-levenshtein==0.27.5
+levenshtein==0.27.6
 rapidfuzz==3.14.7
 
 webencodings==0.6.1 # django-markdownify
