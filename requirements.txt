@@ -23,7 +23,7 @@ sure==3.0a2
 pyasn1==0.6.5
 cffi==2.1.1 # pyOpenSSL
 cryptography==51.0.1  # pyOpenSSL
-pyOpenSSL==26.4.0
+pyOpenSSL==26.5.1
 ndg-httpsclient==0.5.1
 urllib3==2.8.0  # requests, sentry-sdk
 chardet==7.7.0  # requests
