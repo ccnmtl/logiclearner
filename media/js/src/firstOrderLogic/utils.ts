@@ -46,11 +46,11 @@ export interface GridStatement {
 export interface GridTemplate {
     generateStatements: () => GridStatement;
     generateGrid: (satisfies: boolean, details: Record<string, unknown>) =>
-    { grid: GridItem[]; satisfies: boolean };
+        { grid: GridItem[]; satisfies: boolean };
     verifyStatementWithGrid: (grid: GridItem[],
         details: Record<string, unknown>) => boolean;
     checkIfViolates: (grid: GridItem[], details: Record<string, unknown>) =>
-    boolean;
+        boolean;
 }
 
 export interface Score {
