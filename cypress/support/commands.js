@@ -25,7 +25,8 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-// Lifted this pattern from https://github.com/jonoliver/cypress-axe-demo
+// A11y logging pattern adapted from https://github.com/jonoliver/cypress-axe-demo
+// Runs axe-core directly (no cypress-axe plugin).
 
 const severityIndicators = {
     minor: '⚪️',
@@ -58,8 +59,20 @@ function callback(violations) {
 }
 
 Cypress.Commands.add('checkPageA11y', () => {
-    cy.injectAxe();
+    cy.readFile('node_modules/axe-core/axe.min.js', {log: false})
+        .then(source => {
+            cy.window({log: false}).then(win => {
+                win.eval(source);
+            });
+        });
 
-    const ctx = {runOnly: {type: 'tag', values: ['wcag2a']}};
-    cy.checkA11y('html', ctx, callback);
+    const options = {runOnly: {type: 'tag', values: ['wcag2a']}};
+    cy.window({log: false})
+        .then(win => win.axe.run(win.document.documentElement, options))
+        .then(({violations}) => {
+            callback(violations);
+            assert.equal(
+                violations.length, 0,
+                `${violations.length} accessibility violation(s) detected`);
+        });
 });
