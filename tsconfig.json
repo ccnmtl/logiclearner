@@ -9,7 +9,9 @@
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
         "resolveJsonModule": true,
-        "skipLibCheck": true
+        "skipLibCheck": true,
+        "strict": false,
+        "types": ["node", "jest"]
     },
     "include": ["media/js/src/**/*"],
     "exclude": [
