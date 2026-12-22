@@ -71,7 +71,7 @@
     "start-server-and-test": "^3.0.0",
     "style-loader": "^4.0.0",
     "ts-jest": "^29.4.15",
-    "ts-loader": "^9.0.0",
+    "ts-loader": "^10.0.0",
     "typescript-eslint": "^8.58.0",
     "webpack": "^5.105.4",
     "webpack-cli": "^7.0.2",
